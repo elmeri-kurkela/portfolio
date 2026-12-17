@@ -98,11 +98,18 @@ test.describe('content', () => {
   })
 })
 
-test('contact links to the GitHub profile', async ({ page }) => {
+test('contact links to the GitHub and LinkedIn profiles', async ({ page }) => {
   await gotoPage(page)
+  const contact = page.locator('#contact')
   await expect(
-    page.locator('#contact').getByRole('link', { name: 'GitHub', exact: true }),
+    contact.getByRole('link', { name: 'GitHub', exact: true }),
   ).toHaveAttribute('href', 'https://github.com/elmeri-kurkela')
+  await expect(
+    contact.getByRole('link', { name: 'LinkedIn', exact: true }),
+  ).toHaveAttribute(
+    'href',
+    'https://www.linkedin.com/in/elmeri-kurkela-560a8334a/',
+  )
 })
 
 test.describe('initial hash', () => {
