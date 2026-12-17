@@ -21,7 +21,7 @@ test.describe('active link', () => {
     await expectCurrent(page, 'Intro')
 
     for (const [id, label] of [
-      ['work', 'Work'],
+      ['projects', 'Projects'],
       ['about', 'About'],
     ]) {
       await scrollSectionIntoActiveZone(page, id)
@@ -87,7 +87,7 @@ test.describe('mobile menu', () => {
   }) => {
     await gotoPage(page)
     await menuButton(page).click()
-    await nav(page).getByRole('link', { name: 'Work' }).focus()
+    await nav(page).getByRole('link', { name: 'Projects' }).focus()
 
     await page.keyboard.press('Escape')
 

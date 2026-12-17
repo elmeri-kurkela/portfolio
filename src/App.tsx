@@ -10,7 +10,7 @@ import { useStatusDock } from './hooks/useStatusDock'
 import { About } from './sections/About'
 import { Contact } from './sections/Contact'
 import { Hero } from './sections/Hero'
-import { Work } from './sections/Work'
+import { Projects } from './sections/Projects'
 import styles from './App.module.css'
 
 const sectionIds = sectionLinks.map((link) => link.id)
@@ -44,7 +44,7 @@ export default function App() {
         />
         <main ref={mainRef} id="main" className={styles.main} tabIndex={-1}>
           <Hero docked={docked} statusRef={heroStatusRef} />
-          <Work />
+          <Projects />
           <About />
           <Contact />
         </main>

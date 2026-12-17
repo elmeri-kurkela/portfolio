@@ -60,7 +60,7 @@ test('the status changes place without animation', async ({ page }) => {
   // if reduced motion were not respected.
   await page.mouse.move(100, 400)
   await page.mouse.wheel(0, 1)
-  await scrollToSection(page, 'work')
+  await scrollToSection(page, 'projects')
   await expect(dockedStatus(page)).toBeVisible()
   expect(new Set(await sampleFrames(dockedStatus(page)))).toEqual(
     new Set(['none|0']),

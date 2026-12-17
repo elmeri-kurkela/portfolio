@@ -42,7 +42,7 @@ for (const size of sizes) {
       await gotoPage(page)
       await expectOnlyHeroCopy(page)
 
-      await scrollToSection(page, 'work')
+      await scrollToSection(page, 'projects')
       await expectOnlyDockedCopy(page)
       await expect(dockedStatus(page)).toHaveAttribute('data-docked', 'true')
 
@@ -52,7 +52,7 @@ for (const size of sizes) {
 
     test('the docked link goes to the Contact section', async ({ page }) => {
       await gotoPage(page)
-      await scrollToSection(page, 'work')
+      await scrollToSection(page, 'projects')
       await expectOnlyDockedCopy(page)
 
       // A real pointer click at the link's centre. locator.click() scrolls
@@ -73,7 +73,7 @@ test.describe('docked label', () => {
   test('is Available below 375px', async ({ page }) => {
     await page.setViewportSize({ width: 374, height: 800 })
     await gotoPage(page)
-    await scrollToSection(page, 'work')
+    await scrollToSection(page, 'projects')
 
     await expect(dockedStatus(page)).toBeVisible()
     await expect(dockedStatus(page)).toHaveAccessibleName('Available')
@@ -82,7 +82,7 @@ test.describe('docked label', () => {
   test('is the full label from 375px', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 800 })
     await gotoPage(page)
-    await scrollToSection(page, 'work')
+    await scrollToSection(page, 'projects')
 
     await expect(dockedStatus(page)).toHaveAccessibleName('Open to internships')
   })

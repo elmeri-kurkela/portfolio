@@ -2,15 +2,15 @@ import { memo } from 'react'
 import { ProjectPanel } from '../components/ProjectPanel'
 import { Section } from '../components/Section'
 import { projects } from '../data/projects'
-import styles from './Work.module.css'
+import styles from './Projects.module.css'
 
-export const Work = memo(function Work() {
+export const Projects = memo(function Projects() {
   const count = String(projects.length).padStart(2, '0')
 
   return (
     <Section
-      id="work"
-      title="Selected work"
+      id="projects"
+      title="Projects"
       meta={
         <>
           <span className="meta" aria-hidden="true">
