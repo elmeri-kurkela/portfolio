@@ -1,4 +1,10 @@
-import { useEffect, useState, type RefObject } from 'react'
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FocusEvent,
+  type RefObject,
+} from 'react'
 import { profile } from '../data/profile'
 import { sectionLinks } from '../data/navigation'
 import { StatusDot } from './StatusDot'
@@ -13,19 +19,37 @@ interface RailProps {
 
 export function Rail({ activeIndex, docked, railRef, statusRef }: RailProps) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
   const { availability } = profile
 
   useEffect(() => {
     if (!menuOpen) return
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMenuOpen(false)
+      if (event.key !== 'Escape') return
+      setMenuOpen(false)
+      menuButtonRef.current?.focus()
     }
     document.addEventListener('keydown', closeOnEscape)
     return () => document.removeEventListener('keydown', closeOnEscape)
   }, [menuOpen])
 
+  // The links are always visible from 1024px, so the menu state resets there
+  // and does not reopen by itself when the window gets narrow again.
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMenuOpen(false)
+    }
+    desktop.addEventListener('change', closeOnDesktop)
+    return () => desktop.removeEventListener('change', closeOnDesktop)
+  }, [])
+
+  const closeWhenFocusLeaves = (event: FocusEvent<HTMLElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false)
+  }
+
   return (
-    <header ref={railRef} className={styles.rail}>
+    <header ref={railRef} className={styles.rail} onBlur={closeWhenFocusLeaves}>
       <p className={styles.name}>{profile.name}</p>
       {availability.isSeeking && (
         <a
@@ -40,6 +64,7 @@ export function Rail({ activeIndex, docked, railRef, statusRef }: RailProps) {
         </a>
       )}
       <button
+        ref={menuButtonRef}
         type="button"
         className={styles.menuButton}
         aria-expanded={menuOpen}
