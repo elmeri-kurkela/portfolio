@@ -115,6 +115,8 @@ write breakpoints as fixed values: 768px and 1024px.
 - The active section is the last one whose top is above 40%
   of the viewport height, or the last section at the end of
   the page. Its link has aria-current="location".
+- After a link to a section is followed, that section stays
+  active until the visitor scrolls.
 
 ### Hero
 
@@ -140,6 +142,15 @@ write breakpoints as fixed values: 768px and 1024px.
 - From 768px: two columns. The first panel spans both. The
   last one also spans both when it would otherwise sit alone
   (:last-child:nth-child(even)), so no count leaves a gap.
+
+### Contact
+
+- The email address is written with "(at)", and the full
+  address never appears in the source or the page. Clicking it
+  opens the visitor's mail app.
+- A quieter "Copy address" button sits beside it, or below it
+  on narrow screens. It shows "Copied" or "Could not copy" for
+  two seconds without changing width.
 
 ## Signature Detail
 
