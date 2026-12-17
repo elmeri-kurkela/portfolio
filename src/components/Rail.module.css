@@ -110,6 +110,7 @@
 
   .name {
     padding: 0 0 var(--space-12);
+    font-size: var(--text-lg);
   }
 
   .status {
