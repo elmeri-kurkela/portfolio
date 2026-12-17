@@ -1,16 +1,16 @@
-import { useEffect, useEffectEvent } from 'react'
+import { useEffectEvent, useLayoutEffect } from 'react'
 
 export type ViewportCause = 'init' | 'scroll' | 'resize'
 
 /**
- * Calls the handler once on mount and on every scroll and resize.
+ * Calls the handler once on mount, before the first paint, and on every scroll and resize.
  * The handler must only set state when something actually changed,
  * so scrolling does not re-render React on every frame.
  */
 export function useViewportEvents(onChange: (cause: ViewportCause) => void) {
   const handle = useEffectEvent(onChange)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const onScroll = () => handle('scroll')
     const onResize = () => handle('resize')
 
