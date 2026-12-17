@@ -12,6 +12,11 @@ import { useViewportEvents, type ViewportCause } from './useViewportEvents'
 type Bezier = [number, number, number, number]
 type Animation = ReturnType<typeof animate>
 
+interface Glide {
+  animation: Animation
+  element: HTMLElement
+}
+
 const EASE_OUT: Bezier = [0.3, 0.8, 0.3, 1]
 const EASE_IN_OUT: Bezier = [0.5, 0, 0.2, 1]
 
@@ -49,7 +54,7 @@ export function useStatusDock({
   const [docked, setDocked] = useState(false)
   const cause = useRef<ViewportCause>('init')
   const shown = useRef(false)
-  const running = useRef<Animation | null>(null)
+  const running = useRef<Glide | null>(null)
 
   useViewportEvents((viewportCause) => {
     const hero = heroRef.current
@@ -66,42 +71,77 @@ export function useStatusDock({
     if (shown.current === docked) return
     shown.current = docked
 
-    running.current?.cancel()
-    running.current = null
+    const incoming = docked ? dockedRef.current : heroRef.current
+    const outgoing = docked ? heroRef.current : dockedRef.current
+    // Measured before cancelling, so an interrupted glide continues from
+    // where the status visibly is and not from its resting place.
+    const from = outgoing?.getBoundingClientRect()
+
+    stopGlide(running)
 
     if (!docked && document.activeElement === dockedRef.current) {
       focusFallbackRef.current?.focus({ preventScroll: true })
     }
 
-    const incoming = docked ? dockedRef.current : heroRef.current
-    const outgoing = docked ? heroRef.current : dockedRef.current
     if (
       !incoming ||
-      !outgoing ||
+      !from ||
       cause.current !== 'scroll' ||
       performance.now() < SETTLE_TIME_MS ||
       prefersReducedMotion()
     ) {
       return
     }
-    running.current = glide(incoming, outgoing.getBoundingClientRect(), docked)
+    const started = glide(incoming, from, docked)
+    running.current = started
+    // Leave no inline transform or opacity behind once it has landed.
+    void started.animation.then(() => {
+      if (running.current === started) stopGlide(running)
+    })
   }, [docked, heroRef, dockedRef, focusFallbackRef])
 
-  useEffect(() => () => running.current?.cancel(), [])
+  useEffect(() => () => stopGlide(running), [])
 
   return docked
 }
 
-function glide(element: HTMLElement, from: DOMRect, intoRail: boolean) {
+function stopGlide(running: RefObject<Glide | null>) {
+  const current = running.current
+  if (!current) return
+  const { animation, element } = current
+  running.current = null
+  animation.cancel()
+  clearInline(element)
+  // Motion writes the value it was holding one frame after cancelling.
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      if (running.current?.element !== element) clearInline(element)
+    }),
+  )
+}
+
+function clearInline(element: HTMLElement) {
+  element.style.removeProperty('transform')
+  element.style.removeProperty('opacity')
+}
+
+function glide(element: HTMLElement, from: DOMRect, intoRail: boolean): Glide {
   const to = element.getBoundingClientRect()
   const dx = from.left - to.left
   const dy = from.top + from.height / 2 - (to.top + to.height / 2)
 
   if (Math.abs(dy) > window.innerHeight) {
-    return animate(element, { opacity: [0, 1] }, { duration: FADE_SECONDS })
+    return {
+      animation: animate(
+        element,
+        { opacity: [0, 1] },
+        { duration: FADE_SECONDS },
+      ),
+      element,
+    }
   }
 
-  return animate(
+  const animation = animate(
     element,
     { x: [dx, 0], y: [dy, 0] },
     {
@@ -111,4 +151,5 @@ function glide(element: HTMLElement, from: DOMRect, intoRail: boolean) {
       y: { duration: 0.26, delay: intoRail ? 0 : 0.34, ease: EASE_OUT },
     },
   )
+  return { animation, element }
 }
