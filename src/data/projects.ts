@@ -1,6 +1,5 @@
 import type { Project } from '../types/portfolio'
 
-// The last entry is a placeholder for future work. Add a url to make a panel a link.
 export const projects: Project[] = [
   {
     title: 'Taste to Data',
@@ -24,11 +23,5 @@ export const projects: Project[] = [
     year: '2026',
     stack: ['Python', 'FastAPI', 'SQLAlchemy', 'PostgreSQL'],
     url: 'https://github.com/elmeri-kurkela/PSA_Groupwork',
-  },
-  {
-    title: 'Project title',
-    description: 'Placeholder. One sentence on what it does and who it is for.',
-    year: 'Year',
-    stack: ['Stack'],
   },
 ]
