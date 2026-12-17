@@ -69,10 +69,6 @@
     grid-column: 1 / -1;
   }
 
-  .item:first-child .panel {
-    padding: var(--space-9);
-  }
-
   .item:first-child .title {
     font-size: var(--text-2xl);
   }
