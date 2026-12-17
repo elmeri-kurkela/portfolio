@@ -1,0 +1,14 @@
+.skipLink {
+  position: fixed;
+  top: calc(var(--space-12) * -1);
+  left: var(--space-2);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-accent);
+  border-radius: var(--radius-sm);
+}
+
+.skipLink:focus {
+  top: var(--space-2);
+}
