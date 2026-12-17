@@ -18,6 +18,9 @@ test('a followed link keeps its section current until the visitor scrolls', asyn
   await expect(current).toHaveText('About')
 
   await page.mouse.move(700, 400)
+  // Scrolling by hand ends the choice, and the normal rules apply again.
+  await page.mouse.wheel(0, -300)
+  await expect(current).toHaveText('About')
   await page.mouse.wheel(0, 3000)
   await expect(current).toHaveText('Contact')
 })

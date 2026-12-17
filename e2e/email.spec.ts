@@ -18,6 +18,9 @@ async function recordNavigations(page: Page) {
         destination: { url: string }
         cancelable: boolean
       }
+      // The page also replaces its own history entry to remember the scroll
+      // position, so only mail links are recorded.
+      if (!navigate.destination.url.startsWith('mailto:')) return
       urls.push(navigate.destination.url)
       if (navigate.cancelable) event.preventDefault()
     })
@@ -87,4 +90,76 @@ test('the button works from the keyboard', async ({ page }) => {
       ),
     )
     .toEqual([`mailto:${address}`])
+})
+
+/** Found by its icon, because its name changes with the label. */
+function copyButton(page: Page) {
+  return page.locator('#contact button:has(svg)')
+}
+
+test.describe('copy address', () => {
+  test.use({ permissions: ['clipboard-read', 'clipboard-write'] })
+
+  test('copies the real address and announces it, then resets', async ({
+    page,
+  }) => {
+    await gotoPage(page)
+    const button = copyButton(page)
+    const status = page.getByRole('status')
+
+    await button.click()
+
+    await expect(status).toHaveText('Address copied')
+    await expect(button).toHaveText('Copied', { useInnerText: true })
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+      address,
+    )
+    // The announcement and the DOM never contain the address itself.
+    await expect(page.locator('main')).not.toContainText('@')
+
+    await expect(status).toHaveText('', { timeout: 5000 })
+    await expect(button).toHaveText('Copy address', { useInnerText: true })
+  })
+
+  test('keeps its width while the label changes', async ({ page }) => {
+    await gotoPage(page)
+    const button = copyButton(page)
+    // The fonts swap in after first paint and change the width.
+    await page.evaluate(() => document.fonts.ready)
+    const before = (await button.boundingBox())?.width
+
+    await button.click()
+    await expect(button).toHaveText('Copied', { useInnerText: true })
+
+    expect((await button.boundingBox())?.width).toBe(before)
+  })
+
+  test('works from the keyboard', async ({ page }) => {
+    await gotoPage(page)
+    await copyButton(page).focus()
+    await page.keyboard.press('Enter')
+
+    await expect(page.getByRole('status')).toHaveText('Address copied')
+  })
+
+  test('says so when the clipboard refuses', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', {
+        value: { writeText: () => Promise.reject(new Error('denied')) },
+      })
+    })
+    await gotoPage(page)
+    const button = copyButton(page)
+
+    await button.click()
+
+    await expect(page.getByRole('status')).toHaveText(
+      'Could not copy the address',
+    )
+    await expect(button).toHaveText('Could not copy', { useInnerText: true })
+    await expect(button).toHaveText('Copy address', {
+      timeout: 5000,
+      useInnerText: true,
+    })
+  })
 })

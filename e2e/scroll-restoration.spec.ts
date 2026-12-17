@@ -27,6 +27,8 @@ test('going back returns to the position before a link was followed', async ({
   if (await menu.isVisible()) await menu.click()
   await page.getByRole('link', { name: 'Work', exact: true }).click()
   await expect(page).toHaveURL(/#work$/)
+  // Let the smooth scroll finish before going back.
+  await page.waitForTimeout(1500)
 
   await page.goBack()
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
