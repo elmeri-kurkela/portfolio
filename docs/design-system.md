@@ -70,6 +70,8 @@ font-display: swap. Both are licensed under the OFL.
 | Section heading (h2)  | --text-lg      | 600    |
 | Project title (h3)    | --text-xl      | 600    |
 | First project, 768px+ | --text-2xl     | 600    |
+| Hero introduction     | --text-lg      | 400    |
+| Name in rail, 1024px+ | --text-lg      | 600    |
 | Body and rail links   | --text-base    | 400    |
 | Docked status         | --text-sm      | 400    |
 
@@ -113,11 +115,15 @@ write breakpoints as fixed values: 768px and 1024px.
 - The active section is the last one whose top is above 40%
   of the viewport height, or the last section at the end of
   the page. Its link has aria-current="location".
+- After a link to a section is followed, that section stays
+  active until the visitor scrolls.
 
 ### Hero
 
 - Below 768px: one column, the text above the fact list.
 - From 768px: two columns, 3fr and 2fr, aligned at the bottom.
+- The introduction uses the main text color, not the muted
+  one, so that it does not read as a caption.
 - The fact list is a dl with the rows Focus, Based in,
   Studying and Status.
 
@@ -136,6 +142,15 @@ write breakpoints as fixed values: 768px and 1024px.
 - From 768px: two columns. The first panel spans both. The
   last one also spans both when it would otherwise sit alone
   (:last-child:nth-child(even)), so no count leaves a gap.
+
+### Contact
+
+- The email address is written with "(at)", and the full
+  address never appears in the source or the page. Clicking it
+  opens the visitor's mail app.
+- A quieter "Copy address" button sits beside it, or below it
+  on narrow screens. It shows "Copied" or "Could not copy" for
+  two seconds without changing width.
 
 ## Signature Detail
 
@@ -199,6 +214,15 @@ status, ring or movement. One field in src/data controls this.
 - Respect prefers-reduced-motion: lines are already drawn, the
   status and the sliding bar change place instantly, and
   scrolling is not smooth.
+
+## Icons
+
+The icons are the letters EK in sage on the page background.
+
+- favicon.svg: the K is stepped, not diagonal, so it stays sharp
+  at 16px. favicon.ico is a 32x32 fallback rendered from it.
+- apple-touch-icon.png (180x180, opaque, square corners because
+  iOS rounds them): straight diagonals and smaller letters.
 
 ## Component Consistency
 

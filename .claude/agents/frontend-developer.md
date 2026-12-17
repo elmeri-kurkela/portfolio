@@ -100,7 +100,9 @@ high-quality portfolio features.
 
 # Restrictions
 
-- Do not modify Git branches or push commits
+- Commit each completed task separately, following the Git
+  Workflow in AGENTS.md.
+- Do not create, switch or merge branches, or push commits,
   without user authorization.
 - Do not modify project-wide instructions without
   approval.

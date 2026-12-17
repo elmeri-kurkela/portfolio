@@ -83,7 +83,13 @@ skills, education and professional experience.
 - Never commit directly to main.
 - Use feature branches.
 - Do not overwrite unrelated changes.
-- Keep commits focused and descriptive.
+- Break each feature into small tasks before implementing it.
+- Make one commit per completed task. Each commit should pass
+  lint, type check and build.
+- Use Conventional Commits with a descriptive message, for
+  example "feat(projects): add responsive project panels".
+- The developer agent commits its own work. Stage files by
+  explicit path.
 - Never push without user authorization.
 - Agents may merge pull requests, but only after CI passes.
 - Delete a branch locally and on GitHub once it is merged.

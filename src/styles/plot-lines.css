@@ -1,0 +1,59 @@
+/*
+ * Plot Lines: the grid draws itself once. Shared by every element that
+ * has a data-line attribute:
+ *   data-line="rule"     a line along the top, drawn left to right
+ *   data-line-end        also a line along the bottom
+ *   data-line="outline"  a full outline, drawn from the top-left corner
+ * --line-delay staggers elements. --line-color is overridable (hover).
+ *
+ * The lines are always present. They are hidden only while
+ * html[data-plot-lines='armed'], which JavaScript sets after it has
+ * started (never with reduced motion), and shown by data-drawn.
+ */
+[data-line] {
+  position: relative;
+}
+
+[data-line='rule']::before,
+[data-line-end]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: var(--border-width);
+  background: var(--color-border);
+  clip-path: inset(0);
+  pointer-events: none;
+  transition: clip-path var(--duration-line) var(--ease-out)
+    var(--line-delay, 0s);
+}
+
+[data-line='rule']::before {
+  top: 0;
+}
+
+[data-line-end]::after {
+  bottom: 0;
+}
+
+[data-line='outline']::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--border-width) * -1);
+  border: var(--border-width) solid var(--line-color, var(--color-border));
+  border-radius: inherit;
+  clip-path: inset(0);
+  pointer-events: none;
+  transition:
+    clip-path var(--duration-outline) var(--ease-out) var(--line-delay, 0s),
+    border-color var(--duration-fast);
+}
+
+html[data-plot-lines='armed'] [data-line='rule']:not([data-drawn])::before,
+html[data-plot-lines='armed'] [data-line-end]:not([data-drawn])::after {
+  clip-path: inset(0 100% 0 0);
+}
+
+html[data-plot-lines='armed'] [data-line='outline']:not([data-drawn])::before {
+  clip-path: inset(0 100% 100% 0);
+}

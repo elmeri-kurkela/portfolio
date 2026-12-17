@@ -1,0 +1,25 @@
+.layout {
+  max-width: var(--layout-max);
+  margin-inline: auto;
+}
+
+.main {
+  padding: 0 var(--gutter);
+}
+
+.main:focus {
+  outline: none;
+}
+
+@media (min-width: 768px) {
+  .main {
+    padding: 0 var(--gutter-wide);
+  }
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    display: grid;
+    grid-template-columns: var(--rail-width) 1fr;
+  }
+}

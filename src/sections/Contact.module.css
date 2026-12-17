@@ -1,0 +1,11 @@
+.text {
+  max-width: var(--measure-prose);
+}
+
+.email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-6);
+  margin-top: var(--space-4);
+}

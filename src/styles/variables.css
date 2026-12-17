@@ -65,9 +65,10 @@
   --measure-body: 50ch;
   --measure-prose: 60ch;
   --hit-target: 2.5rem; /* rail link height and sliding bar step */
+  --section-end-height: 50svh; /* last section, so Contact can become active */
   --scroll-offset: 4.75rem;
   --sticky-offset: 2.5rem; /* section headings from 1024px */
-  --docked-status-top: 3.875rem; /* from 1024px */
+  --docked-status-top: 4.0625rem; /* from 1024px */
   --rail-bar-width: 2px;
   --rail-bar-height: 1.25rem;
   --dot-size: 0.5rem;
