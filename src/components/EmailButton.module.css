@@ -1,0 +1,12 @@
+.button {
+  display: inline-block;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-width);
+  text-underline-offset: 0.25em;
+  transition: color var(--duration-fast);
+}
+
+.button:hover {
+  color: var(--color-text-muted);
+}

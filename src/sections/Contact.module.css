@@ -1,0 +1,7 @@
+.text {
+  max-width: var(--measure-prose);
+}
+
+.email {
+  margin-top: var(--space-4);
+}
