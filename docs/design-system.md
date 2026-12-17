@@ -70,6 +70,8 @@ font-display: swap. Both are licensed under the OFL.
 | Section heading (h2)  | --text-lg      | 600    |
 | Project title (h3)    | --text-xl      | 600    |
 | First project, 768px+ | --text-2xl     | 600    |
+| Hero introduction     | --text-lg      | 400    |
+| Name in rail, 1024px+ | --text-lg      | 600    |
 | Body and rail links   | --text-base    | 400    |
 | Docked status         | --text-sm      | 400    |
 
@@ -118,6 +120,8 @@ write breakpoints as fixed values: 768px and 1024px.
 
 - Below 768px: one column, the text above the fact list.
 - From 768px: two columns, 3fr and 2fr, aligned at the bottom.
+- The introduction uses the main text color, not the muted
+  one, so that it does not read as a caption.
 - The fact list is a dl with the rows Focus, Based in,
   Studying and Status.
 
