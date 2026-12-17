@@ -84,7 +84,8 @@ skills, education and professional experience.
 - Use feature branches.
 - Do not overwrite unrelated changes.
 - Keep commits focused and descriptive.
-- Never push or merge without user authorization.
+- Never push without user authorization.
+- Agents may merge pull requests, but only after CI passes.
 
 ## Testing and Validation
 
