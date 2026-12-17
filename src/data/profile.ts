@@ -11,7 +11,7 @@ const availability: Availability = {
 // availability.isSeeking is true, so one field controls all of it.
 const neutral = {
   about:
-    'I am a third-year software engineering student at Turku University of Applied Sciences in Turku, Finland. My focus is full-stack web development, and I work with TypeScript, React, Chakra UI, Prisma ORM, PostgreSQL and REST APIs.',
+    'I am a third-year software engineering student at Turku University of Applied Sciences in Turku, Finland. My focus is full-stack web development, and I work with TypeScript, React, Chakra UI, Prisma ORM, PostgreSQL and REST APIs. Alongside web development, I am interested in agentic AI engineering.',
   contact: 'You can reach me by email.',
 }
 
