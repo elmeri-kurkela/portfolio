@@ -21,8 +21,8 @@ export const Work = memo(function Work() {
       }
     >
       <ul role="list" className={styles.panels}>
-        {projects.map((project, index) => (
-          <ProjectPanel key={index} project={project} />
+        {projects.map((project) => (
+          <ProjectPanel key={project.title} project={project} />
         ))}
       </ul>
     </Section>
