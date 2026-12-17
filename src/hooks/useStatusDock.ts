@@ -22,9 +22,9 @@ const EASE_IN_OUT: Bezier = [0.5, 0, 0.2, 1]
 
 const DOCK_OFFSET = 16
 const DESKTOP_RAIL_MIN_WIDTH = 1024
-/** Changes this soon after load are page restoration, not a visitor scrolling. */
-const SETTLE_TIME_MS = 600
 const FADE_SECONDS = 0.3
+/** Input that can start a scroll. A restored scroll position comes without any. */
+const SCROLL_INPUT_EVENTS = ['wheel', 'touchstart', 'keydown', 'pointerdown']
 
 interface StatusDockOptions {
   enabled: boolean
@@ -40,7 +40,7 @@ interface StatusDockOptions {
 
 /**
  * Tracks whether the status has scrolled past the top and, when it changes
- * because of scrolling, glides the incoming copy from the outgoing one:
+ * because of scrolling by the visitor, glides the incoming copy from the outgoing one:
  * down first, then across (and back across first, then up).
  * Both copies always keep their space, so measuring either is safe.
  */
@@ -54,6 +54,7 @@ export function useStatusDock({
   const [docked, setDocked] = useState(false)
   const cause = useRef<ViewportCause>('init')
   const shown = useRef(false)
+  const visitorInput = useRef(false)
   const running = useRef<Glide | null>(null)
 
   useViewportEvents((viewportCause) => {
@@ -87,7 +88,7 @@ export function useStatusDock({
       !incoming ||
       !from ||
       cause.current !== 'scroll' ||
-      performance.now() < SETTLE_TIME_MS ||
+      !visitorInput.current ||
       prefersReducedMotion()
     ) {
       return
@@ -100,7 +101,20 @@ export function useStatusDock({
     })
   }, [docked, heroRef, dockedRef, focusFallbackRef])
 
-  useEffect(() => () => stopGlide(running), [])
+  useEffect(() => {
+    const markInput = () => {
+      visitorInput.current = true
+    }
+    SCROLL_INPUT_EVENTS.forEach((type) =>
+      window.addEventListener(type, markInput, { passive: true }),
+    )
+    return () => {
+      SCROLL_INPUT_EVENTS.forEach((type) =>
+        window.removeEventListener(type, markInput),
+      )
+      stopGlide(running)
+    }
+  }, [])
 
   return docked
 }
