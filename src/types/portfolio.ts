@@ -13,6 +13,11 @@ export interface EmailAddress {
   domain: string
 }
 
+export interface ProfileLink {
+  label: string
+  url: string
+}
+
 export interface Profile {
   name: string
   headline: string
@@ -23,6 +28,7 @@ export interface Profile {
   location: string
   studying: string
   email: EmailAddress
+  links: ProfileLink[]
   availability: Availability
 }
 

@@ -153,6 +153,9 @@ write breakpoints as fixed values: 768px and 1024px.
 - A quieter "Copy address" button sits beside it, or below it
   on narrow screens. It shows "Copied" or "Could not copy" for
   two seconds without changing width.
+- Profile links (GitHub, LinkedIn) sit in a row below the
+  email: muted text with a small arrow. They open in the same
+  tab, like the project links.
 
 ## Signature Detail
 

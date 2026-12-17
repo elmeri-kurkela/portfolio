@@ -1,4 +1,5 @@
 import { memo } from 'react'
+import { ArrowUpRight } from 'lucide-react'
 import { CopyAddressButton } from '../components/CopyAddressButton'
 import { EmailButton } from '../components/EmailButton'
 import { Section } from '../components/Section'
@@ -13,6 +14,16 @@ export const Contact = memo(function Contact() {
         <EmailButton email={profile.email} />
         <CopyAddressButton email={profile.email} />
       </div>
+      <ul role="list" className={styles.links}>
+        {profile.links.map(({ label, url }) => (
+          <li key={url}>
+            <a className={styles.link} href={url}>
+              {label}
+              <ArrowUpRight size="1em" aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
     </Section>
   )
 })

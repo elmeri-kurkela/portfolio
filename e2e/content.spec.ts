@@ -98,6 +98,13 @@ test.describe('content', () => {
   })
 })
 
+test('contact links to the GitHub profile', async ({ page }) => {
+  await gotoPage(page)
+  await expect(
+    page.locator('#contact').getByRole('link', { name: 'GitHub', exact: true }),
+  ).toHaveAttribute('href', 'https://github.com/elmeri-kurkela')
+})
+
 test.describe('initial hash', () => {
   test('a malformed hash still renders the page', async ({ page }) => {
     const errors: string[] = []

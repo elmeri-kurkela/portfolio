@@ -35,5 +35,6 @@ export const profile: Profile = {
   location: 'Turku, Finland',
   studying: 'Software engineering, Turku University of Applied Sciences',
   email: { user: 'elmeri18.kurkela', domain: 'gmail.com' },
+  links: [{ label: 'GitHub', url: 'https://github.com/elmeri-kurkela' }],
   availability,
 }
