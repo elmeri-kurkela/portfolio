@@ -47,7 +47,7 @@ test.describe('content', () => {
     expect(headings.filter((heading) => heading.level === 1)).toHaveLength(1)
     expect(
       headings.filter((heading) => heading.level === 2).map((h) => h.text),
-    ).toEqual(['Selected work', 'About', 'Contact'])
+    ).toEqual(['Projects', 'About', 'Contact'])
     headings.forEach((heading, index) => {
       if (index === 0) return
       expect(heading.level - headings[index - 1].level).toBeLessThanOrEqual(1)
@@ -59,7 +59,7 @@ test.describe('content', () => {
   }) => {
     for (const name of [
       'Student software developer',
-      'Selected work',
+      'Projects',
       'About',
       'Contact',
     ]) {
@@ -68,14 +68,14 @@ test.describe('content', () => {
   })
 
   test('lists the projects and the about text', async ({ page }) => {
-    await expect(page.locator('#work li').first()).toBeVisible()
+    await expect(page.locator('#projects li').first()).toBeVisible()
     await expect(page.locator('#about')).toContainText('Turku University')
   })
 
   test('each linked project panel is one https link named by its title', async ({
     page,
   }) => {
-    const panels = page.locator('#work li')
+    const panels = page.locator('#projects li')
     const count = await panels.count()
     let linked = 0
 

@@ -54,18 +54,10 @@
   color: var(--color-text-muted);
 }
 
-.action,
-.placeholder {
+.action {
   margin-top: auto;
   padding-top: var(--space-3);
-}
-
-.action {
   color: var(--color-accent);
-}
-
-.placeholder {
-  color: var(--color-text-muted);
 }
 
 @media (min-width: 768px) {

@@ -31,7 +31,7 @@ export interface Project {
   description: string
   year: string
   stack: string[]
-  /** Without a url the project renders as a non-link placeholder panel. */
+  /** Without a url the panel is not a link, for example for a private project. */
   url?: string
 }
 

@@ -20,9 +20,7 @@ export function ProjectPanel({ project }: ProjectPanelProps) {
       <p id={descriptionId} className={styles.description}>
         {project.description}
       </p>
-      <span className={project.url ? styles.action : styles.placeholder}>
-        {project.url ? 'View project' : 'Placeholder'}
-      </span>
+      {project.url && <span className={styles.action}>View project</span>}
     </>
   )
 
