@@ -1,0 +1,107 @@
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type RefObject,
+} from 'react'
+import { animate } from 'motion'
+import { prefersReducedMotion } from './motionPreference'
+import { useViewportEvents, type ViewportCause } from './useViewportEvents'
+
+type Bezier = [number, number, number, number]
+type Animation = ReturnType<typeof animate>
+
+const EASE_OUT: Bezier = [0.3, 0.8, 0.3, 1]
+const EASE_IN_OUT: Bezier = [0.5, 0, 0.2, 1]
+
+const DOCK_OFFSET = 16
+const DESKTOP_RAIL_MIN_WIDTH = 1024
+/** Changes this soon after load are page restoration, not a visitor scrolling. */
+const SETTLE_TIME_MS = 600
+const FADE_SECONDS = 0.3
+
+interface StatusDockOptions {
+  enabled: boolean
+  /** The status in the fact list. */
+  heroRef: RefObject<HTMLElement | null>
+  /** The status link in the rail. */
+  dockedRef: RefObject<HTMLElement | null>
+  /** The top bar, used for the trigger below 1024px. */
+  barRef: RefObject<HTMLElement | null>
+}
+
+/**
+ * Tracks whether the status has scrolled past the top and, when it changes
+ * because of scrolling, glides the incoming copy from the outgoing one:
+ * down first, then across (and back across first, then up).
+ * Both copies always keep their space, so measuring either is safe.
+ */
+export function useStatusDock({
+  enabled,
+  heroRef,
+  dockedRef,
+  barRef,
+}: StatusDockOptions): boolean {
+  const [docked, setDocked] = useState(false)
+  const cause = useRef<ViewportCause>('init')
+  const shown = useRef(false)
+  const running = useRef<Animation | null>(null)
+
+  useViewportEvents((viewportCause) => {
+    const hero = heroRef.current
+    if (!enabled || !hero) return
+    const barBottom =
+      window.innerWidth < DESKTOP_RAIL_MIN_WIDTH
+        ? (barRef.current?.getBoundingClientRect().bottom ?? 0)
+        : 0
+    cause.current = viewportCause
+    setDocked(hero.getBoundingClientRect().top < barBottom + DOCK_OFFSET)
+  })
+
+  useLayoutEffect(() => {
+    if (shown.current === docked) return
+    shown.current = docked
+
+    running.current?.cancel()
+    running.current = null
+
+    const incoming = docked ? dockedRef.current : heroRef.current
+    const outgoing = docked ? heroRef.current : dockedRef.current
+    if (
+      !incoming ||
+      !outgoing ||
+      cause.current !== 'scroll' ||
+      performance.now() < SETTLE_TIME_MS ||
+      prefersReducedMotion()
+    ) {
+      return
+    }
+    running.current = glide(incoming, outgoing.getBoundingClientRect(), docked)
+  }, [docked, heroRef, dockedRef])
+
+  useEffect(() => () => running.current?.cancel(), [])
+
+  return docked
+}
+
+function glide(element: HTMLElement, from: DOMRect, intoRail: boolean) {
+  const to = element.getBoundingClientRect()
+  const dx = from.left - to.left
+  const dy = from.top + from.height / 2 - (to.top + to.height / 2)
+
+  if (Math.abs(dy) > window.innerHeight) {
+    return animate(element, { opacity: [0, 1] }, { duration: FADE_SECONDS })
+  }
+
+  return animate(
+    element,
+    { x: [dx, 0], y: [dy, 0] },
+    {
+      x: intoRail
+        ? { duration: 0.52, delay: 0.13, ease: EASE_IN_OUT }
+        : { duration: 0.42, delay: 0, ease: EASE_IN_OUT },
+      y: { duration: 0.26, delay: intoRail ? 0 : 0.34, ease: EASE_OUT },
+    },
+  )
+}
