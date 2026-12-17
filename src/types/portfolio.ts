@@ -18,6 +18,7 @@ export interface Profile {
   headline: string
   intro: string
   about: string
+  contact: string
   focus: string
   location: string
   studying: string
