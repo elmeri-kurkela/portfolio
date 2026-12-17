@@ -14,7 +14,8 @@ Before implementing a feature:
 1. Understand the requirements.
 2. Inspect the existing project structure.
 3. Identify affected components and files.
-4. Break larger tasks into smaller independent tasks.
+4. Break larger tasks into smaller independent tasks,
+   each small enough for one commit.
 5. Delegate tasks to appropriate agents when beneficial.
 
 ## Agent Delegation
