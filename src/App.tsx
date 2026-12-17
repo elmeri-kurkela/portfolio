@@ -4,7 +4,7 @@ import { SkipLink } from './components/SkipLink'
 import { sectionLinks } from './data/navigation'
 import { profile } from './data/profile'
 import { useActiveSection } from './hooks/useActiveSection'
-import { useInitialHash } from './hooks/useInitialHash'
+import { useScrollRestoration } from './hooks/useScrollRestoration'
 import { usePlotLines } from './hooks/usePlotLines'
 import { useStatusDock } from './hooks/useStatusDock'
 import { About } from './sections/About'
@@ -30,7 +30,7 @@ export default function App() {
     focusFallbackRef: mainRef,
   })
   usePlotLines()
-  useInitialHash()
+  useScrollRestoration()
 
   return (
     <>
