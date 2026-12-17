@@ -17,8 +17,9 @@ const neutral = {
 
 const seeking = {
   about:
-    ' I am looking for an internship and I am open to any kind of company.',
-  contact: 'Open to internships at any kind of company. ',
+    ' I am looking for an internship where I can apply my full-stack skills and build software as part of a team.',
+  contact:
+    'If you have an internship in web development, I would be glad to hear from you. ',
 }
 
 const { isSeeking } = availability
