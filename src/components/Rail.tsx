@@ -79,7 +79,7 @@ export function Rail({ activeIndex, docked, railRef, statusRef }: RailProps) {
         data-open={menuOpen}
         aria-label="Sections"
       >
-        <ul>
+        <ul role="list">
           {sectionLinks.map((link, index) => (
             <li key={link.id}>
               <a
