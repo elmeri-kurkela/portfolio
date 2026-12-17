@@ -86,6 +86,7 @@ skills, education and professional experience.
 - Keep commits focused and descriptive.
 - Never push without user authorization.
 - Agents may merge pull requests, but only after CI passes.
+- Delete a branch locally and on GitHub once it is merged.
 
 ## Testing and Validation
 
