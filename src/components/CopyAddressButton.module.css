@@ -13,6 +13,7 @@
 }
 
 .labels {
+  text-align: start;
   display: grid;
 }
 
