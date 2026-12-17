@@ -215,6 +215,15 @@ status, ring or movement. One field in src/data controls this.
   status and the sliding bar change place instantly, and
   scrolling is not smooth.
 
+## Icons
+
+The icons are the letters EK in sage on the page background.
+
+- favicon.svg: the K is stepped, not diagonal, so it stays sharp
+  at 16px. favicon.ico is a 32x32 fallback rendered from it.
+- apple-touch-icon.png (180x180, opaque, square corners because
+  iOS rounds them): straight diagonals and smaller letters.
+
 ## Component Consistency
 
 - Reuse existing design patterns.
