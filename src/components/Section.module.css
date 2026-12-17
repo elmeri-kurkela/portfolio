@@ -1,0 +1,27 @@
+.section {
+  display: grid;
+  align-content: start;
+  gap: var(--space-7);
+  padding: var(--space-10) 0 var(--space-18);
+}
+
+.section[data-fills-viewport] {
+  min-height: var(--section-end-height);
+}
+
+.title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+@media (min-width: 1024px) {
+  .section {
+    grid-template-columns: var(--section-label-width) 1fr;
+  }
+
+  .header {
+    position: sticky;
+    top: var(--sticky-offset);
+    align-self: start;
+  }
+}
