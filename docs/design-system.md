@@ -142,6 +142,8 @@ write breakpoints as fixed values: 768px and 1024px.
 - From 768px: two columns. The first panel spans both. The
   last one also spans both when it would otherwise sit alone
   (:last-child:nth-child(even)), so no count leaves a gap.
+- All panels use the same padding (--space-6), so their text
+  lines up. Only its larger title features the first panel.
 
 ### Contact
 
@@ -151,6 +153,9 @@ write breakpoints as fixed values: 768px and 1024px.
 - A quieter "Copy address" button sits beside it, or below it
   on narrow screens. It shows "Copied" or "Could not copy" for
   two seconds without changing width.
+- Profile links (GitHub, LinkedIn) sit in a row below the
+  email: muted text with a small arrow. They open in the same
+  tab, like the project links.
 
 ## Signature Detail
 
