@@ -29,6 +29,8 @@ interface StatusDockOptions {
   dockedRef: RefObject<HTMLElement | null>
   /** The top bar, used for the trigger below 1024px. */
   barRef: RefObject<HTMLElement | null>
+  /** Receives focus if the docked link has it when it hides. */
+  focusFallbackRef: RefObject<HTMLElement | null>
 }
 
 /**
@@ -42,6 +44,7 @@ export function useStatusDock({
   heroRef,
   dockedRef,
   barRef,
+  focusFallbackRef,
 }: StatusDockOptions): boolean {
   const [docked, setDocked] = useState(false)
   const cause = useRef<ViewportCause>('init')
@@ -66,6 +69,10 @@ export function useStatusDock({
     running.current?.cancel()
     running.current = null
 
+    if (!docked && document.activeElement === dockedRef.current) {
+      focusFallbackRef.current?.focus({ preventScroll: true })
+    }
+
     const incoming = docked ? dockedRef.current : heroRef.current
     const outgoing = docked ? heroRef.current : dockedRef.current
     if (
@@ -78,7 +85,7 @@ export function useStatusDock({
       return
     }
     running.current = glide(incoming, outgoing.getBoundingClientRect(), docked)
-  }, [docked, heroRef, dockedRef])
+  }, [docked, heroRef, dockedRef, focusFallbackRef])
 
   useEffect(() => () => running.current?.cancel(), [])
 

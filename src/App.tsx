@@ -17,6 +17,7 @@ const sectionIds = sectionLinks.map((link) => link.id)
 
 export default function App() {
   const railRef = useRef<HTMLElement>(null)
+  const mainRef = useRef<HTMLElement>(null)
   const heroStatusRef = useRef<HTMLSpanElement>(null)
   const dockedStatusRef = useRef<HTMLAnchorElement>(null)
 
@@ -26,6 +27,7 @@ export default function App() {
     heroRef: heroStatusRef,
     dockedRef: dockedStatusRef,
     barRef: railRef,
+    focusFallbackRef: mainRef,
   })
   usePlotLines()
   useInitialHash()
@@ -40,7 +42,7 @@ export default function App() {
           railRef={railRef}
           statusRef={dockedStatusRef}
         />
-        <main id="main" className={styles.main} tabIndex={-1}>
+        <main ref={mainRef} id="main" className={styles.main} tabIndex={-1}>
           <Hero docked={docked} statusRef={heroStatusRef} />
           <Work />
           <About />
